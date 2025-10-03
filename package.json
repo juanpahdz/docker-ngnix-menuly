@@ -1,0 +1,37 @@
+{
+  "name": "nginx-multicliente",
+  "version": "1.0.0",
+  "description": "Servidor Nginx multi-cliente con subdominios",
+  "scripts": {
+    "dev": "docker-compose up -d",
+    "build": "docker-compose build",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "restart": "docker-compose restart",
+    "logs": "docker-compose logs -f",
+    "shell": "docker-compose exec nginx sh",
+    "new-client": "node scripts/create-client.js",
+    "test": "node scripts/test-setup.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tu-usuario/nginx-multicliente.git"
+  },
+  "keywords": [
+    "nginx",
+    "docker",
+    "multicliente",
+    "subdominios",
+    "dokploy"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "devDependencies": {
+    "node": "^18.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "docker": ">=20.0.0",
+    "docker-compose": ">=2.0.0"
+  }
+}

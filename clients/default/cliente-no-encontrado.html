@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliente No Encontrado</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; background: #f8f9fa; text-align: center; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #dc3545; margin-bottom: 1rem; }
+        .error-code { font-size: 4rem; color: #6c757d; margin-bottom: 1rem; }
+        .btn { padding: 0.75rem 1.5rem; background: #007bff; color: white; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="error-code">🚫</div>
+        <h1>Cliente No Encontrado</h1>
+        <p>El cliente solicitado no existe o no está configurado.</p>
+        <p id="cliente-info"></p>
+        <a href="/" class="btn">← Volver al inicio</a>
+    </div>
+    <script>
+        // Mostrar información del cliente solicitado
+        const urlParams = new URLSearchParams(window.location.search);
+        const cliente = urlParams.get('cliente');
+        if (cliente) {
+            document.getElementById('cliente-info').innerHTML = `<strong>Cliente solicitado:</strong> ${cliente}`;
+        }
+    </script>
+</body>
+</html>

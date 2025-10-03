@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menuly - Servidor Multi-Cliente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Menuly Multi-Cliente</h1>
+        <p>Bienvenido al servidor Nginx multi-cliente de Menuly.</p>
+        <p>Para acceder a un cliente específico, usa un subdominio:</p>
+        <div class="example">
+            <code>cliente1.menuly.calificame.co</code><br>
+            <code>cliente2.menuly.calificame.co</code><br>
+            <code>tucliente.menuly.calificame.co</code>
+        </div>
+        <div class="info-section">
+            <h3>🏢 Clientes Configurados</h3>
+            <div class="client-list">
+                <div class="client-item">
+                    <h4>Cliente 1 - Mi Empresa</h4>
+                    <a href="http://cliente1.menuly.calificame.co" target="_blank">
+                        cliente1.menuly.calificame.co
+                    </a>
+                </div>
+                <div class="client-item">
+                    <h4>Cliente 2 - Tienda Online</h4>
+                    <a href="http://cliente2.menuly.calificame.co" target="_blank">
+                        cliente2.menuly.calificame.co
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="admin-links">
+            <a href="/admin/clientes">Ver Todos los Clientes</a>
+            <a href="/admin/nuevo-cliente">Nuevo Cliente</a>
+        </div>
+        <div class="domain-info">
+            <p>Dominio principal: <strong>menuly.calificame.co</strong></p>
+            <p>Servidor: <span id="current-host"></span></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

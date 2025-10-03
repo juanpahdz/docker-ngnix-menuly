@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Cliente - Menuly</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; background: #f5f5f5; }
+        .container { max-width: 700px; margin: 0 auto; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 2rem; text-align: center; }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #555; }
+        input, textarea, select { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .btn { padding: 0.75rem 1.5rem; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+        .btn:hover { background: #218838; }
+        .back { background: #6c757d; text-decoration: none; display: inline-block; }
+        .back:hover { background: #5a6268; }
+        .instructions { background: #e3f2fd; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; }
+        .preview { background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-top: 1rem; }
+        .domain-info { background: #fff3cd; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>➕ Nuevo Cliente en Menuly</h1>
+        
+        <div class="domain-info">
+            <h3>🌐 Información del Dominio</h3>
+            <p><strong>Tu dominio:</strong> menuly.calificame.co</p>
+            <p><strong>Nuevo cliente quedará en:</strong> <span id="preview-url">cliente-nombre.menuly.calificame.co</span></p>
+        </div>
+        
+        <div class="instructions">
+            <h3>📝 Instrucciones para crear cliente:</h3>
+            <ol>
+                <li><strong>Manual:</strong> Crea la carpeta <code>/var/www/clients/[nombre-cliente]</code></li>
+                <li><strong>Archivos:</strong> Añade <code>index.html</code>, <code>style.css</code>, <code>script.js</code></li>
+                <li><strong>Acceso:</strong> Visita <code>https://[nombre-cliente].menuly.calificame.co</code></li>
+                <li><strong>Automático:</strong> Usa el script: <code>npm run new-client [nombre]</code></li>
+            </ol>
+        </div>
+
+        <form id="cliente-form">
+            <div class="form-group">
+                <label for="nombre">Nombre del Cliente (sin espacios ni caracteres especiales):</label>
+                <input type="text" id="nombre" name="nombre" required 
+                       placeholder="ej: restaurante-mario, empresa-abc, tienda-shoes"
+                       pattern="[a-zA-Z0-9-]+" title="Solo letras, números y guiones">
+            </div>
+            
+            <div class="form-group">
+                <label for="titulo">Título de la página:</label>
+                <input type="text" id="titulo" name="titulo" required 
+                       placeholder="ej: Restaurante Mario, Mi Empresa ABC">
+            </div>
+            
+            <div class="form-group">
+                <label for="tipo">Tipo de sitio web:</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Selecciona un tipo</option>
+                    <option value="corporativo">Sitio Corporativo</option>
+                    <option value="tienda">Tienda Online</option>
+                    <option value="restaurante">Restaurante</option>
+                    <option value="blog">Blog/Noticias</option>
+                    <option value="portfolio">Portfolio</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="descripcion">Descripción del negocio:</label>
+                <textarea id="descripcion" name="descripcion" rows="4" 
+                          placeholder="Describe brevemente el negocio o servicio del cliente"></textarea>
+            </div>
+            
+            <div class="preview" id="url-preview" style="display: none;">
+                <h4>🔗 Preview de URLs:</h4>
+                <p><strong>Producción:</strong> <span id="prod-url"></span></p>
+                <p><strong>Desarrollo:</strong> <span id="dev-url"></span></p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button type="submit" class="btn">✨ Crear Cliente</button>
+                <a href="/admin/clientes" class="btn back">← Volver</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const nombreInput = document.getElementById('nombre');
+        const preview = document.getElementById('url-preview');
+        const previewUrl = document.getElementById('preview-url');
+        const prodUrl = document.getElementById('prod-url');
+        const devUrl = document.getElementById('dev-url');
+        
+        // Actualizar preview en tiempo real
+        nombreInput.addEventListener('input', function() {
+            const nombre = this.value.toLowerCase().replace(/[^a-z0-9-]/g, '');
+            this.value = nombre;
+            
+            if (nombre) {
+                previewUrl.textContent = `${nombre}.menuly.calificame.co`;
+                prodUrl.textContent = `https://${nombre}.menuly.calificame.co`;
+                devUrl.textContent = `http://${nombre}.localhost`;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('cliente-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const titulo = document.getElementById('titulo').value;
+            const tipo = document.getElementById('tipo').value;
+            const descripcion = document.getElementById('descripcion').value;
+            
+            if (!nombre || !titulo || !tipo) {
+                alert('⚠️ Por favor completa todos los campos requeridos');
+                return;
+            }
+            
+            const mensaje = `✅ Cliente "${titulo}" configurado exitosamente!
+
+🌐 URLs de acceso:
+   • Producción: https://${nombre}.menuly.calificame.co
+   • Desarrollo: http://${nombre}.localhost
+
+📂 Directorio: /var/www/clients/${nombre}
+🏷️ Tipo: ${tipo}
+
+📝 Próximos pasos:
+1. Crea los archivos en la carpeta del cliente
+2. Personaliza el diseño según el tipo de negocio
+3. Configura el DNS si es necesario
+4. Prueba en desarrollo primero
+
+💡 Comando para crear automáticamente:
+npm run new-client ${nombre}`;
+            
+            alert(mensaje);
+        });
+    </script>
+</body>
+</html>

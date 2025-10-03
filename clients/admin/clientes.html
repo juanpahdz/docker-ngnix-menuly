@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Menuly</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 2rem; text-align: center; }
+        .header-info { background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; }
+        .cliente { padding: 1.5rem; border: 1px solid #ddd; margin: 1rem 0; border-radius: 10px; background: #fafafa; }
+        .cliente h3 { color: #667eea; margin-bottom: 0.5rem; }
+        .cliente-urls { margin: 0.5rem 0; }
+        .cliente-urls a { color: #667eea; text-decoration: none; margin-right: 1rem; }
+        .cliente-urls a:hover { text-decoration: underline; }
+        .btn { padding: 0.75rem 1.5rem; background: #667eea; color: white; text-decoration: none; border-radius: 8px; margin: 0.5rem; display: inline-block; }
+        .btn:hover { background: #5a67d8; }
+        .back { background: #6c757d; }
+        .status { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+        .status.active { background: #d4edda; color: #155724; }
+        .domain-section { background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Clientes de Menuly</h1>
+        
+        <div class="header-info">
+            <h3>🌐 Información del Dominio</h3>
+            <p><strong>Dominio principal:</strong> menuly.calificame.co</p>
+            <p><strong>Sistema:</strong> Servidor Multi-Cliente con Nginx</p>
+            <p><strong>Ubicación actual:</strong> <span id="current-location"></span></p>
+        </div>
+        
+        <div id="clientes-lista">
+            <p>Cargando clientes...</p>
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="/" class="btn back">← Volver al inicio</a>
+            <a href="/admin/nuevo-cliente" class="btn">+ Nuevo Cliente</a>
+        </div>
+    </div>
+    
+    <script>
+        // Cargar información de clientes
+        document.addEventListener('DOMContentLoaded', function() {
+            const lista = document.getElementById('clientes-lista');
+            const isLocal = window.location.host.includes('localhost');
+            const baseUrl = isLocal ? 'http://' : 'https://';
+            const domain = isLocal ? 'localhost' : 'menuly.calificame.co';
+            
+            // Mostrar ubicación actual
+            document.getElementById('current-location').textContent = 
+                window.location.host + (isLocal ? ' (Desarrollo)' : ' (Producción)');
+            
+            lista.innerHTML = `
+                <div class="cliente">
+                    <h3>Cliente 1 - Mi Empresa</h3>
+                    <span class="status active">✅ Activo</span>
+                    <div class="cliente-urls">
+                        <strong>URLs:</strong><br>
+                        <a href="${baseUrl}cliente1.${domain}" target="_blank">${baseUrl}cliente1.${domain}</a>
+                        ${isLocal ? `<a href="http://cliente1.localhost" target="_blank">cliente1.localhost</a>` : ''}
+                    </div>
+                    <p><strong>Directorio:</strong> /var/www/clients/cliente1</p>
+                    <p><strong>Descripción:</strong> Sitio corporativo con servicios empresariales</p>
+                </div>
+                
+                <div class="cliente">
+                    <h3>Cliente 2 - Tienda Online</h3>
+                    <span class="status active">✅ Activo</span>
+                    <div class="cliente-urls">
+                        <strong>URLs:</strong><br>
+                        <a href="${baseUrl}cliente2.${domain}" target="_blank">${baseUrl}cliente2.${domain}</a>
+                        ${isLocal ? `<a href="http://cliente2.localhost" target="_blank">cliente2.localhost</a>` : ''}
+                    </div>
+                    <p><strong>Directorio:</strong> /var/www/clients/cliente2</p>
+                    <p><strong>Descripción:</strong> E-commerce con carrito de compras</p>
+                </div>
+                
+                <div class="cliente">
+                    <h3>Default - Página Principal</h3>
+                    <span class="status active">✅ Activo</span>
+                    <div class="cliente-urls">
+                        <strong>URLs:</strong><br>
+                        <a href="${baseUrl}${domain}" target="_blank">${baseUrl}${domain}</a>
+                        ${isLocal ? `<a href="http://localhost" target="_blank">localhost</a>` : ''}
+                    </div>
+                    <p><strong>Directorio:</strong> /var/www/clients/default</p>
+                    <p><strong>Descripción:</strong> Página principal del sistema</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

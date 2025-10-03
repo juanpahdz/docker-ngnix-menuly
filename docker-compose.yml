@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  nginx:
+    build: .
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./clients:/var/www/clients
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./logs:/var/log/nginx
+    environment:
+      - NGINX_HOST=${NGINX_HOST:-menuly.calificame.co}
+      - DOMAIN=${DOMAIN:-menuly.calificame.co}
+    restart: unless-stopped
+    networks:
+      - web
+
+networks:
+  web:
+    driver: bridge
